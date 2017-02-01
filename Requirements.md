@@ -35,7 +35,6 @@ Since we work in Linux all day, does it really make sense to use UNIX versions o
 * homebrew/dupes/[diffutils]
 * [gnu-time] --with-default-names                                          
 * homebrew/dupes/[grep] --with-default-names                               
-* [tree]
 * [gawk]
 * [gnupg]
 
@@ -49,17 +48,21 @@ Afterwards configure `~/.bashrc` with helper functions to use grep and find for 
 * homebrew/dupes/[rsync]                                                   
 * [ssh-copy-id]
 * [watch]
-* [sipcalc]: [sipcalc-examples]
+* [tree]
 * [pstree]
+* [psgrep]
+* [sipcalc]: [sipcalc-examples]
+* [whatmask]
+* [ipcalc]
 * [dos2unix]
 * [testdisk] TestDisk & PhotoRec help to recover volumes and files, even after `rm -rf filename`
+* [tcl-tk] langauge; because you never know...
 
 
 ## Install the Casks (GUI Apps)
 * [java] JRE latest/v1.8.0_121 - for Adobe CS support
 * [VirtualBox]
 * [wireshark]
-* [tcl]
 * [flux]
 * [osxfuse] and [sshfs]
 * [atom]
@@ -176,10 +179,12 @@ Fin~
 [nmap]:https://nmap.org/
 [ssh-copy-id]:https://www.freebsd.org/cgi/man.cgi?query=ssh-copy-id
 [watch]:https://sourceforge.net/projects/procps-ng/
-[psgrep]:https://github.com/jvz/psgrep
 [sipcalc]:http://www.routemeister.net/projects/sipcalc/description.html
 [sipcalc-examples]:https://pablumfication.co.uk/2010/03/11/sipcalc/
+[whatmask]:http://www.laffeycomputer.com/whatmask.html
+[ipcalc]:http://jodies.de/ipcalc
 [pstree]:http://www.thp.uni-duisburg.de/pstree/README
+[psgrep]:https://github.com/jvz/psgrep
 [rsync]:https://rsync.samba.org/
 [tree]:http://mama.indstate.edu/users/ice/tree/
 [dos2unix]:https://waterlan.home.xs4all.nl/dos2unix.html
@@ -187,7 +192,7 @@ Fin~
 [java]:http://www.oracle.com/technetwork/java/javase/8u121-relnotes-3315208.html
 [VirtualBox]:https://www.virtualbox.org/
 [wireshark]:https://www.wireshark.org/
-[tcl]:http://www.tcl.tk/
+[tcl-tk]:http://www.tcl.tk/
 [flux]:https://justgetflux.com/
 [osxfuse]:https://osxfuse.github.io/
 [sshfs]:https://github.com/osxfuse/osxfuse/wiki/SSHFS
