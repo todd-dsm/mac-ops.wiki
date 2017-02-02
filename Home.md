@@ -36,7 +36,9 @@ Close to the end it saves all the app/program changes and begins restoring your 
 
 At the end messages are printed to the user about what do next. On a Mac there is always some stuff you can't automate or it's just not practical to automate during the first version. This stuff will be manual `:-|`
 
-That's it - your Mac is basically ready to use. Get back to work :-)
+Afterwards reboot for Java and Wireshark.
+
+That's it - your Mac is ready to use. Get back to work :-)
 
 
 [Requirements]:https://github.com/todd-dsm/mac-ops/wiki/Requirements
