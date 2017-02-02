@@ -169,7 +169,7 @@ Fin~
 [gnu-time]:https://www.gnu.org/software/time/
 [grep]:https://www.gnu.org/software/grep/
 [gawk]:https://www.gnu.org/software/gawk/
-[gnupg]:https://www.gnupg.org/
+[gnupg2]:https://www.gnupg.org/
 [bash_profile]:https://www.gnu.org/software/bash/manual/bashref.html#Bash-Startup-Files
 [Homebrew]:http://brew.sh/
 [Taps]:https://github.com/Homebrew/brew/blob/master/docs/brew-tap.md
