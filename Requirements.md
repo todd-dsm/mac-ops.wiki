@@ -36,7 +36,7 @@ Since we work in Linux all day, does it really make sense to use UNIX versions o
 * [gnu-time] --with-default-names                                          
 * homebrew/dupes/[grep] --with-default-names                               
 * [gawk]
-* [gnupg]
+* [gnupg2]
 
 
 Afterwards configure `~/.bashrc` with helper functions to use grep and find for common tasks.
