@@ -4,7 +4,7 @@ This is probably the most confusing of all the install details. First read the o
 Next, if we were to interrogate the system with `find` this is what we'd see:
 
 ```bash
-sudo find / -name 'cores' -prune , -name 'dev' -prune , -name 'net' -prune , -name 'site-packages'
+sudo find / type d -name Volumes -prune , -name 'cores' -prune , -name 'dev' -prune , -name 'net' -prune , -name 'site-packages'
 /Library/Python/2.6/site-packages
 /Library/Python/2.7/site-packages
 /opt/vagrant/embedded/lib/python2.7/site-packages
