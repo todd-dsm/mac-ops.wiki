@@ -143,15 +143,14 @@ If you're an AWS veteran then you should have this information. If not, you need
 7. Attach Policy: AdministratorAccess. It's broad but you're just starting out. This can be narrowed later.
 8. Review: if everything looks good: Create Group. 
 9. Select Users from the left nav.
-10. Assign a 'User Name' to this account.
+10. Assign a 'User Name' to this account. To be clear, this account is for _**you**_. It's just less privileged than the root account. This will become your daily login user name.
 11. Add Users to Group: Provide a User Name and grant 'Programmatic access' and 'AWS Management Console access'. Since this account is for you, specify 'Custom password'. Uncheck 'Require password reset'.
 12. Click the button 'Next: Permissions'. Check the box for the 'sysadmins' group.
 13. Click the button 'Next: Review'. If everything looks good: Create User. 
-14. On the Success page, copy the 'Access key ID' Secret access key' to a _temporary_ text file. You won't ever get this information again.
-15. Leave this browser window up for a moment.
-16. Open a new tab and navigate to the [AWS Console].
-17. To the right of your name, note the region. For example, mine is Oregon.
-18. Check the [region index] to see which region is yours. For example, my default region is in Oregon and AWS understands that as 'us-west-2'.
+14. Leave this browser window up for a moment.
+15. Open a new tab and navigate to the [AWS Console].
+16. To the right of your name, note the region. For example, mine is Oregon.
+17. Check the [region index] to see which region is yours. For example, my default region is in Oregon and AWS understands that as 'us-west-2'.
 
 
 ## Configure The awscli
@@ -164,28 +163,13 @@ Substitute `yourAWSUserName` with whatever user name you assigned yourself in St
 The setup will ask you some questions, provide the answers from steps above: (example info)
 
 ```bash
-AWS Access Key ID [None]: AKIAIBZEB3BH3WAWIRAQ    # Get this from your open browser window
-AWS Secret Access Key [None]: OXQP3fZjKJcfQzX/xtljcgmXDstK4HaVrCgP4ioD  # Also from the browser window
-Default region name [None]: us-west-2
+AWS Access Key ID [None]: AKWHATNBBI9s8cSyoYo    # Get this from your open browser window
+AWS Secret Access Key [None]: OXQP3fZjKJcfQzX/xtljcgmXDstK4HaVrCgP4ioD  # Also in the browser
+Default region name [None]: us-west-2    # from Step 17 above
 Default output format [None]: JSON
 ```
 
 _NOTE: if you don't know which output format to use then default to JSON._
-
-
-List the user configuration now:
-
-```bash
-aws configure list --profile yourAWSUserName
-      Name                    Value             Type    Location
-      ----                    -----             ----    --------
-   profile          yourAWSUserName           manual    --profile
-access_key     ****************IRAQ shared-credentials-file    
-secret_key     ****************4ioD shared-credentials-file    
-    region                us-west-2      config-file    /Users/yourUserName/.aws/config
-```
-
-This looks much better. NOTE: the value of 'config-file' is `/Users/yourUserName/.aws/config`. We'll come back to that.
 
 
 ## Export Variables to the Environment
@@ -204,11 +188,11 @@ complete -C "$(type -P aws_completer)" aws
 export AWS_CONFIG_FILE="$HOME/.aws/config"
 ```
 
-Substitute `yourAWSRegion` and `yourAWSUserName` for your own region and user name. Uncomment these lines Then save the file.
+Substitute `yourAWSRegion` and `yourAWSUserName` for your own region and user name. Uncomment these lines then save the file.
 
 This is what's been done:
 
-1. aws cli command completion is in place. You can tab-complete commands now.
+1. aws cli command completion is enabled. You can tab-complete commands now.
 2. A value has been provided for `AWS_REGION` to _your_ user environment; it's okay - it's not a state secret.
 3. A value has been provided for `AWS_PROFILE` to _your_ user environment. It's more of a secrete but it's only available to _your_ environment. Nobody else can see this value, only you. 
 6. The AWS cli has been directed to the standard location of it's configuration file.
@@ -217,8 +201,218 @@ To activate these changes:
 `source ~/.bashrc`
 
 
+List the user configuration now:
+
+```bash
+aws configure list --profile yourAWSUserName
+      Name                    Value             Type    Location
+      ----                    -----             ----    --------
+   profile          yourAWSUserName           manual    --profile
+access_key     ****************yoYo shared-credentials-file    
+secret_key     ****************4ioD shared-credentials-file    
+    region                us-west-2      config-file    /Users/yourUserName/.aws/config
+```
+
+This looks much better. NOTE: the value of 'config-file' is `/Users/yourUserName/.aws/config`. We'll come back to that. However IF THIS DID NOT WORK FOR YOU simply Quit/exit out of the terminal and open a new session and re-run the last step.
+
+After this step you can close the AWS-related browser tabs.
 
 
+## The AWS Directory
+
+When the profile was listed above it revealed a parameter `config-file` with a value of `/Users/yourUserName/.aws/config`. Let's dig into that a bit; the `tree` program shows:
+
+```bash
+tree ~/.aws/
+/Users/yourUserName/.aws/
+|-- config
+|-- credentials
+`-- shell
+    |-- 1.9.9-completions.json.docs
+    |-- awsshellrc
+    `-- cache
+        `-- completions-1.9.9.json
+```
+
+If these files are cat'd-out they show all the details; these are the important files:
+
+```bash
+cat ~/.aws/config 
+[profile yourAWSUserName]
+region = yourAWSRegion
+output = JSON
+
+cat ~/.aws/credentials 
+[yourAWSUserName]
+aws_access_key_id = AKWHATNBBI9s8cSyoYo
+aws_secret_access_key = OXQP3fZjKJcfQzX/xtljcgmXDstK4HaVrCgP4ioD
+```
+
+Of course your values will be different than these.
+
+**Observations**:
+1. The value for AWS_PROFILE (in `~/.bashrc`) matches the AWS profile name in both the config and credentials files. 
+2. AWS has been told explicitly where the AWS_CONFIG_FILE is: `"$HOME/.aws/config"`. 
+3. It's not that AWS wouldn't otherwise be able to find this file but, for the purposes of starting out, anything that does NOT fit this description is wrong. It's simply good to understand these relationships and and be able to control the aws cli behavior.
+
+***
+
+# AWS Security
+
+The security of these files, as well as your AWS account itself, is of the greatest importance. 
+
+If these files were stolen the thief would have the ability to influence your AWS environment. Since this is not the root account (the account used when signing up) it wouldn't be the end of the world. You could just destroy this account then build and configure a new one; then the thief would be out. 
+
+However, the best offense is still a good defense. Some things to consider:
+
+* Never allow anyone the use of your laptop; if they do it should be under the guest account; kids especially.
+* I strongly urge you to setup [Multi-Factor Authentication] for your AWS account. 
+
+MFA security is, of course, not important while experimenting in AWS; you are very low-value target after all. But, if you are learning, any good employer will enforce MFA and you should be versed in the subject. Plus it's super simple.
+
+1. Download the Google Authenticator available for both [iPhone] and [Android]. 
+2. Follow the instructions on the MFA page.
+3. Configure your account info into the Authenticator.
+4. Sit on your hands. Review every small detail. When you are confident MFA is set up correctly...
+4. Log out of AWS and login again. 
+
+You will see the common login page that asks for your user name and password. After you click the button, you will be directed to a page that says:
+
+**_"Amazon Web Services Sign In With Authentication Device"_**
+
+Type the 6-digit number that is displayed in the Authenticator app into the field under your email address. Then click the button to sign in.
+
+This method is as good as any RSA SecurID with the added benefit of being totally free.
+
+At this point it's a good idea to revisit the AWS [Console Home] page and resolve any issues in the 'Security Status' section. You're done when 5/5 steps have a green check next to them.
+
+
+## OpenSSH Keys
+
+OpenSSH keys are the [most common] way of securing communications between 2 points, an origin (your laptop for example) and a destination, like AWS. As stated in the Amazon [EC2 Key Pairs] page, _"Amazon EC2 uses public–key cryptography to encrypt and decrypt login information. Public–key cryptography uses a public key to encrypt a piece of data, such as a password, then the recipient uses the private key to decrypt the data. The public and private keys are known as a key pair."_
+
+This is an important concept. Probably the most important for your online security. I encourage you to ingest as much information on the subject of the SSH Encryption and Connection Process as you can; this [friendly intro]. 
+
+In the following steps you will create keys and associate them with your AWS account. Afterwards, all communications between you and AWS will be private. The added benefit of this is that you will not have to manually enter a password every time you issue a command to AWS. This process will trade-in an old, failed mechanism of manual logins for a new, ultra-secure method of the automatic ssh key exchange. 
+
+The net result? You'll swap your 10-20 character password for a _process_ that involves the secure, mathematical handling of number-crunching unique strings over 300 characters long automatically. Few things are more secure than this, if any.
+
+To begin, open the terminal again and check to see if you have an OpenSSH key-pair:
+
+```bash
+ls -al ~/.ssh/
+total 16
+-rw------- 1 vagrant staff  809 Feb 17 12:03 authorized_keys
+-rw------- 1 vagrant staff 1679 Feb 17 12:04 id_rsa
+-rw-r--r-- 1 vagrant staff  400 Feb 17 12:04 id_rsa.pub
+-rw-r--r-- 1 vagrant staff  803 Feb 17 12:52 known_hosts
+```
+
+If you see some files called `id_rsa` AND `id_rsa.pub` then you already have keys. Skip the step of creating them.
+
+If you don't see `id_rsa` AND `id_rsa.pub` then you have no keys. If you don't have a key-pair yet, create one; example: (in the terminal)
+
+`ssh-keygen -t rsa -b 4096 -C "emailAddress@domain.tld"`
+
+When asked for a 'passphrase' just hit enter. The whole process should look similar to this. _NOTE: substitute the email address associated to the IAM account (yourAWSUserName) for "emailAddress@domain.tld" below._
+
+```bash
+ssh-keygen -t rsa -b 4096 -C "emailAddress@domain.tld"
+Generating public/private rsa key pair.
+Enter passphrase (empty for no passphrase): 
+Enter same passphrase again: 
+Your identification has been saved in /home/vagrant/.ssh/id_rsa.
+Your public key has been saved in /home/vagrant/.ssh/id_rsa.pub.
+The key fingerprint is:
+SHA256:fFigrWSVc/gZEoznVtDZ7QvCiN8RDJowWgM3ABfBf3M vagrant@localhost.localdomain
+The key's randomart image is:
++---[RSA 4096]----+
+|.o*=B  o*O o .   |
+| ..+ =.*B.O . .  |
+|  ..  *+.O.+ .   |
+|    .o+oEo* . .  |
+|     ..=S..o . . |
+|        ...   .  |
+|                 |
+|                 |
+|                 |
++----[SHA256]-----+
+```
+
+
+Check the keys again:
+
+```bash
+$ ls -al ~/.ssh/
+/Users/userName/.ssh/id_rsa  
+/Users/userName/.ssh/id_rsa.pub
+```
+
+Check the contents of the public key: (scroll right)
+
+```bash
+cat ~/.ssh/id_rsa.pub 
+ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQDPeicikCRElogyXtTEbboqngSfv+sU5OmypMZUrOXNZTwaamo9yzxG0IKdejsZzwYRTQh+uSneZ8BxMlW5XKg9aVnEqPDUO8/XzkN/E74FZNgrJosZ1Ce/EqdGOoKiltMYhJGI7b3+wP1bRvnR7jIqSr6UDI3Ockwxk8GTlUx2l9+jXL7niJqVjLlHDRvrPPEhv8N4761u8eGOd2lzAtnB/maIG9o+copEXudh/HG1k2qD4TmoEfJ9RDxpzNaInmi8M3nh0MXLNvwxLc94kIPXnZAZdmUHWmd1zrjxvPv5dNvRNTyyeZKLE34GomAh8nQAzpwiCRbMO5QRg62pTtn/zJlCOvljROEdVtfxCJ1RcDvTCTu8fqXH/uEi5ZLEQahwgn4UAldz7RbDrTFw35zqf8fLaojpt47mVuBhdFIJ98MNsCxZVwVnPq6UxLL426VS3d72VBt0EAs1ZtcZcZaDPoK8/uWQPT1jxyIe6aBcO6d1mS1oLpZAlWYbmoVwP+GASPhMijDsTnaNtqLTkUD/h4zMlE1oNvk+lCeZaJT5MquI/BIK2EmmFenOuNxtnvrrrAzS2uhd+U6lb6s1Y9RXuJx4FGd/ANzkA7Hs9lKQOA/lXy0ZY6wa9tym0rngJOnjyF5zXa5NyCeWjABV7XiwLCSlNUB+ljK3A7H/LEI2yQ== emailAddress@domain.tld
+```
+
+The key is very long. Longer than any password you can remember. At the end the email address simply acts as a unique identifier. You could maybe have one key-pair for work and another for personal stuff. This serves as an easy way to tell the keys apart. When creating a second key-pair add the `"-f "$HOME/.ssh/work_keys"` option and give the key-pair any name that does not already exist on your system; like:
+
+`ssh-keygen -t rsa -b 4096 -f "$HOME/.ssh/work_keys"` or
+`ssh-keygen -t rsa -b 4096 -f "$HOME/.ssh/username_servername"` or whatever.
+
+
+## Import the Keys into Amazon EC2
+
+Following the above example. 
+
+`aws ec2 import-key-pair --public-key-material file://~/.ssh/id_rsa.pub --key-name id_rsa.pub`
+
+The value `id_rsa.pub` for the parameter `--key-name` can really be anything like `yourAWSUserName` but, to keep things simple do it exactly as shown. You can experiment with this when your comfort level increases.
+
+# Test It Out
+
+It's not over till the testing is complete. Open the terminal again and type: `aws iam get-user`. This is the AWS equivalent to the program `id`.
+
+```bash
+aws iam get-user
+{
+    "User": {
+        "Path": "/",
+        "UserName": "yourAWSUserName",
+        "UserId": "AKWHATNBBI9s8cSyoYo",
+        "Arn": "arn:aws:iam::123456789101:user/yourAWSUserName",
+        "CreateDate": "2016-08-13T21:17:26Z",
+        "PasswordLastUsed": "2016-12-19T18:58:02Z"
+    }
+}
+```
+
+You should see all the familiar settings you used to create your account. The `"Arn"` (Amazon Resource Name) is some of your most important account info: your account number, and user name. Make note of it.
+
+Let's do another one: `aws ec2 describe-key-pairs`
+
+```bash
+aws ec2 describe-key-pairs
+{
+    "KeyPairs": [
+        {
+            "KeyName": "id_rsa.pub",
+            "KeyFingerprint": "c4:73:53:3o:90:f7:6e:c9:b5:1e:0e:f4:4e:dx:6c:71"
+        }
+    ]
+}
+```
+
+This is the public ssh key associated with `yourAWSUserName`.  
+
+
+# The Wrap
+
+If you made it this far, successfully, then you're installed, configured and secured. Or, in other words, ready to start building on Amazon AWS. 
+
+Good luck,
+
+TT
 
 
 
@@ -229,4 +423,10 @@ To activate these changes:
 [AWS Signup]:https://console.aws.amazon.com/billing/home
 [AWS Console]:https://console.aws.amazon.com/console/home
 [region index]:http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html#concepts-available-regions
-
+[Multi-Factor Authentication]:https://aws.amazon.com/iam/details/mfa/
+[iPhone]:https://itunes.apple.com/us/app/google-authenticator/id388497605?mt=8
+[Android]:https://play.google.com/store/apps/details?id=com.google.android.apps.authenticator2&hl=en
+[Console Home]:https://console.aws.amazon.com/iam/home#/home
+[most common]:https://www.google.com/webhp?sourceid=chrome-instant&ion=1&espv=2&ie=UTF-8#q=ssh+key+pair+authentication
+[EC2 Key Pairs]:http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-key-pairs.html
+[friendly intro]:https://www.digitalocean.com/community/tutorials/understanding-the-ssh-encryption-and-connection-process
