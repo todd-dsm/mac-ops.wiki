@@ -207,9 +207,10 @@ export AWS_CONFIG_FILE="$HOME/.aws/config"
 Substitute `yourAWSRegion` and `yourAWSUserName` for your own region and user name. Uncomment these lines Then save the file.
 
 This is what's been done:
+
 1. aws cli command completion is in place. You can tab-complete commands now.
-2. A value has been provided for AWS_REGION to _your_ user environment; it's okay - it's not a state secret.
-3. A value has been provided for AWS_PROFILE to _your_ user environment. It's more of a secrete but it's only available to _your_ environment. Nobody else can see this value, only you. 
+2. A value has been provided for `AWS_REGION` to _your_ user environment; it's okay - it's not a state secret.
+3. A value has been provided for `AWS_PROFILE` to _your_ user environment. It's more of a secrete but it's only available to _your_ environment. Nobody else can see this value, only you. 
 6. The AWS cli has been directed to the standard location of it's configuration file.
 
 To activate these changes:
