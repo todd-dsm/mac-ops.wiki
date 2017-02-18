@@ -72,7 +72,7 @@ Despite what the onscreen instructions tell you - _this is all_ that needs to be
 
 
 ## Install the awscli package
-If you've made it this far, and per the directions above, the Linux the install will require `sudo`. The macOS install will not. 
+If you've made it this far, and per the directions above, the Linux the install will require `sudo`. The macOS install will not. Your version info should look similar - but not the same.
 
 **Linux**:
 
@@ -102,7 +102,12 @@ aws-cli/1.4.2 Python/3.4.2 Linux/3.16.0-4-amd64
 
 There are no distro-supported packages on macOS, only App Store updates - which are shamefully behind. Using Homebrew, all Python packages are available via pip - the way the Python gods intended:
 
-`pip3 install --upgrade awscli`
+```bash
+pip3 install --upgrade awscli
+
+aws --version
+aws-cli/1.11.51 Python/3.6.0 Darwin/16.4.0 botocore/1.5.14
+```
 
 
 
