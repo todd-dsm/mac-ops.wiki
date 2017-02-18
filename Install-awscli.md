@@ -82,6 +82,7 @@ Install the distro-supported package:
 
 ```bash
 sudo dnf install -y awscli
+...
 
 aws --version
 aws-cli/1.11.40 Python/3.5.2 Linux/4.8.6-300.fc25.x86_64 botocore/1.5.3
@@ -89,7 +90,13 @@ aws-cli/1.11.40 Python/3.5.2 Linux/4.8.6-300.fc25.x86_64 botocore/1.5.3
 
 [Debian] - and derivatives, like [Ubuntu]
 
-`sudo apt-get install -y awscli`
+```bash
+sudo apt-get install -y awscli
+...
+
+aws --version
+aws-cli/1.4.2 Python/3.4.2 Linux/3.16.0-4-amd64
+```
 
 **macOS**:
 
