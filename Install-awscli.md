@@ -151,7 +151,7 @@ If you're an AWS veteran then you should have this information. If not, you need
 15. Leave this browser window up for a moment.
 16. Open a new tab and navigate to the [AWS Console].
 17. To the right of your name, note the region. For example, mine is Oregon.
-18. Check the [region index] to see which region is yours. For example, Oregon is 'us-west-2'.
+18. Check the [region index] to see which region is yours. For example, mine default region is in Oregon and AWS understands that as 'us-west-2'.
 
 
 ## Configure The awscli
