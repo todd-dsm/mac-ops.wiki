@@ -153,7 +153,7 @@ Minimally, you should have this information:
 * region
 * output `<type>`
 
-If you're an AWS veteran then you already have this information skip to [configure the awscli](##configure-the-awscli). If not, you need to get it; here's how:
+If you're an AWS veteran then you already have this information skip to [configure the awscli](#configure-the-awscli). If not, you need to get it; here's how:
 
 ## Create an AWS Account and Create a New IAM User
 
