@@ -3,6 +3,24 @@ These are instructions to walk through the setup of an Amazon IAM account on a l
 
 ***
 
+### Previous mac-ops Users
+This is the easiest method because your `~/.aws` directory was restored during `./bootstrap.sh` execution. In this case the process is much simpler:
+
+1. Open a Terminal
+2. Run `aws configure list` to confirm nothing is configured.
+3. Edit `~/.bashrc` and configure `AWS_REGION` and `AWS_PROFILE`. 
+4. Source-in the file: `source ~/.bashrc`
+5. Run `aws configure list` again and you will see your profile configured and listed.
+
+In all other cases:
+
+* You have NOT been using or are new to the mac-ops method, or
+* You just want to get up and running with the AWS cli quickly, then
+
+keep reading. This process will get you set up _securely_ for not only macOS but Linux as well.
+
+***
+
 ## Prerequisites
 Python is the only package required to install the awscli.
 
@@ -10,22 +28,26 @@ Python is the only package required to install the awscli.
 ## Install Python
 Any of these methods assume that you should **_- first -_** have a fully updated OS.
 
-The install steps also assume that you should be able to upgrade python without considerations. Maybe you have written a program that depends on python3.3? Upgrade carefully.
+The install steps also assume that you should be able to upgrade python without considerations. Maybe you have written a program that depends on python3.3? _**Upgrade carefully**_.
 
-Past that, whether python2 or python3 is only different based on your needs. The awscli will install from either version. If it helps, I have both versions installed side-by-side with Vim compiled for python3 support; the python2 install only exists for Ansible. Then, all new development is done in python3 and Ansible will still run happily. But these are _my_ distinctions.
+Past that, whether python2 or python3 doesn't really matter; the only difference is your requirements. The awscli will install from either version. If it helps, I have both versions installed side-by-side with Vim compiled for python3 support; the python2 install only exists for Ansible. Then, all new development is done in python3 and Ansible will still run happily. But these are _my_ distinctions.
 
 **Linux**:
 
-A quick note about python versions and various distros. The python language versions and pip package installations are the least-standardized and messiest management of any important package available for install. That said, there are a few rules:
+Both `python` and `python3` are installed by default on Fedora and Debian; the versions of python (what you can install and update to) depend on the distro. A quick note about python versions and various distros:
 
-1. Only use the packages provided by the distro to install additional python packages. 
-2. When you cannot find a python package the distro offers, then use `pip`/`pip3`. 
+> The python language versions and pip package installations are the least-standardized and messiest management of any important package available for install. 
+
+That said, there are a few rules about installing additional python that should normally be install via `pip`/`pip3`:
+
+1. Only use packages - provided by the distro - to install additional python packages. 
+2. When the distro does NOT offer a python package you need, then use `pip`/`pip3` to install it. 
 
 We still have to get our work done, right?
 
-[Fedora] Workstation
+[Fedora] Workstation: 
 
-Both `python` and `python3` are installed by default. To upgrade them:
+Upgrading Python is easy:
 
 ```bash
 sudo dnf upgrade -y python*
@@ -35,22 +57,14 @@ python3 --version
 Python 3.5.2
 ```
 
-[Debian] - and derivatives, like [Ubuntu]
 
-Only `python2.7` is installed by default. To upgrade:
+[Debian] - and derivatives, like [Ubuntu]:  
 
-`sudo apt-get upgrade`
+`sudo apt-get upgrade python python3`
 
 To display the system-supported version info: 
 ```bash
-apt-cache policy python3 python
-python3:
-  Installed: 3.4.2-2
-  Candidate: 3.4.2-2
-  Version table:
- *** 3.4.2-2 0
-        500 http://httpredir.debian.org/debian/ jessie/main amd64 Packages
-        100 /var/lib/dpkg/status
+apt-cache policy python python3
 python:
   Installed: 2.7.9-1
   Candidate: 2.7.9-1
@@ -58,9 +72,16 @@ python:
  *** 2.7.9-1 0
         500 http://httpredir.debian.org/debian/ jessie/main amd64 Packages
         100 /var/lib/dpkg/status
+python3:
+  Installed: 3.4.2-2
+  Candidate: 3.4.2-2
+  Version table:
+ *** 3.4.2-2 0
+        500 http://httpredir.debian.org/debian/ jessie/main amd64 Packages
+        100 /var/lib/dpkg/status
 ```
 
-_NOTE: getting the latest version of python for any platform requires a bit of research on your part._ I'll update these instructions later.
+_NOTE: getting the latest version of python for any platform requires a bit of research on your part._ The [Fedora Python] support page and the [Debian Python] support page.
 
 **macOS**: (Homebrewed Python/Python3)
 
@@ -68,7 +89,7 @@ I _**HIGHLY**_ recommend [Homebrew] for any macOS program installations. If you'
 
 `brew install python python3`
 
-Despite what the onscreen instructions tell you - _this is all_ that needs to be done.
+Despite what the on-screen instructions tell you - _this is all_ that needs to be done.
 
 
 ## Install the awscli package
@@ -76,7 +97,7 @@ If you've made it this far, and per the directions above, the Linux the install 
 
 **Linux**:
 
-Fedora Workstation
+[Fedora] Workstation
 
 Install the distro-supported package:
 
@@ -103,6 +124,8 @@ aws-cli/1.4.2 Python/3.4.2 Linux/3.16.0-4-amd64
 There are no distro-supported packages on macOS, only App Store updates - which are shamefully behind. Using Homebrew, all Python packages are available via pip - the way the Python gods intended. If you're using mac-ops this is already done for you.
 
 ```bash
+pip3 install --upgrade pip setuptools
+
 pip3 install --upgrade awscli
 
 aws --version
@@ -130,9 +153,9 @@ Minimally, you should have this information:
 * region
 * output `<type>`
 
-If you're an AWS veteran then you should have this information. If not, you need to get it.
+If you're an AWS veteran then you already have this information skip to [configure the awscli](##configure-the-awscli). If not, you need to get it; here's how:
 
-## Create an AWS IAM Account and a new User
+## Create an AWS Account and Create a New IAM User
 
 1. Open a browser and navigate to the [AWS Signup] and create an account. 
 2. Follow the instructions and swipe the card. There is no other way. Everything will be free for the first 12 months anyway. By then you'll be making enough money to afford this easily.
@@ -148,7 +171,7 @@ If you're an AWS veteran then you should have this information. If not, you need
 12. Click the button 'Next: Permissions'. Check the box for the 'sysadmins' group.
 13. Click the button 'Next: Review'. If everything looks good: Create User. 
 14. Leave this browser window up for a moment.
-15. Open a new tab and navigate to the [AWS Console].
+15. Open the [AWS Console] in a new tab.
 16. To the right of your name, note the region. For example, mine is Oregon.
 17. Check the [region index] to see which region is yours. For example, my default region is in Oregon and AWS understands that as 'us-west-2'.
 
@@ -193,11 +216,12 @@ Substitute `yourAWSRegion` and `yourAWSUserName` for your own region and user na
 This is what's been done:
 
 1. aws cli command completion is enabled. You can tab-complete commands now.
-2. A value has been provided for `AWS_REGION` to _your_ user environment; it's okay - it's not a state secret.
-3. A value has been provided for `AWS_PROFILE` to _your_ user environment. It's more of a secrete but it's only available to _your_ environment. Nobody else can see this value, only you. 
+2. A value for `AWS_REGION` has been provided to _your_ user environment; it's okay - it's not a state secret.
+3. A value for `AWS_PROFILE` has been provided  to _your_ user environment. It's more of a secrete but it's only available to _your_ environment. Nobody else can see this value, only you. 
 6. The AWS cli has been directed to the standard location of it's configuration file.
 
-To activate these changes:
+To activate these changes, open a terminal and type:
+
 `source ~/.bashrc`
 
 
@@ -251,8 +275,9 @@ aws_secret_access_key = OXQP3fZjKJcfQzX/xtljcgmXDstK4HaVrCgP4ioD
 Of course your values will be different than these.
 
 **Observations**:
+
 1. The value for AWS_PROFILE (in `~/.bashrc`) matches the AWS profile name in both the config and credentials files. 
-2. AWS has been told explicitly where the AWS_CONFIG_FILE is: `"$HOME/.aws/config"`. 
+2. AWS has been told explicitly where the `AWS_CONFIG_FILE` is: `"$HOME/.aws/config"`. 
 3. It's not that AWS wouldn't otherwise be able to find this file but, for the purposes of starting out, anything that does NOT fit this description is wrong. It's simply good to understand these relationships and and be able to control the aws cli behavior.
 
 ***
@@ -266,13 +291,13 @@ If these files were stolen the thief would have the ability to influence your AW
 However, the best offense is still a good defense. Some things to consider:
 
 * Never allow anyone the use of your laptop; if they do it should be under the guest account; kids especially.
-* I strongly urge you to setup [Multi-Factor Authentication] for your AWS account. 
+* I strongly urge you to setup (MFA) [Multi-Factor Authentication] for your AWS account. 
 
-MFA security is, of course, not important while experimenting in AWS; you are very low-value target after all. But, if you are learning, any good employer will enforce MFA and you should be versed in the subject. Plus it's super simple.
+MFA security is, of course, not important while experimenting in AWS; you are very low-value target after all. But, as long as you are learning, you should be versed in the subject. Besides, any good employer will enforce MFA. Plus it's super simple to setup and use:
 
 1. Download the Google Authenticator available for both [iPhone] and [Android]. 
 2. Follow the instructions on the MFA page.
-3. Configure your account info into the Authenticator.
+3. Configure your account `yourAWSUserName` info into the Authenticator.
 4. Sit on your hands. Review every small detail. When you are confident MFA is set up correctly...
 4. Log out of AWS and login again. 
 
@@ -280,7 +305,7 @@ You will see the common login page that asks for your user name and password. Af
 
 **_"Amazon Web Services Sign In With Authentication Device"_**
 
-Type the 6-digit number that is displayed in the Authenticator app into the field under your email address. Then click the button to sign in.
+Check the Google Authenticator app, it will display a 6-digit number. Enter that number in the field under your email address. Then click the button to sign in.
 
 This method is as good as any RSA SecurID with the added benefit of being totally free.
 
@@ -289,9 +314,11 @@ At this point it's a good idea to revisit the AWS [Console Home] page and resolv
 
 ## OpenSSH Keys
 
-OpenSSH keys are the [most common] way of securing communications between 2 points, an origin (your laptop for example) and a destination, like AWS. As stated in the Amazon [EC2 Key Pairs] page, _"Amazon EC2 uses public–key cryptography to encrypt and decrypt login information. Public–key cryptography uses a public key to encrypt a piece of data, such as a password, then the recipient uses the private key to decrypt the data. The public and private keys are known as a key pair."_
+OpenSSH keys are the [most common] way of securing communications between 2 points, an origin (your laptop for example) and a destination, like AWS. As stated in the Amazon [EC2 Key Pairs] page: 
 
-This is an important concept. Probably the most important for your online security. I encourage you to ingest as much information on the subject of the SSH Encryption and Connection Process as you can; this [friendly intro]. 
+> Amazon EC2 uses public–key cryptography to encrypt and decrypt login information. Public–key cryptography uses a public key to encrypt a piece of data, such as a password, then the recipient uses the private key to decrypt the data. The public and private keys are known as a key pair.
+
+This is an important concept. Probably the most important for your online security. I encourage you to ingest as much information on the subject of the SSH Encryption and Connection Process as you can; here is a [friendly intro]. 
 
 In the following steps you will create keys and associate them with your AWS account. Afterwards, all communications between you and AWS will be private. The added benefit of this is that you will not have to manually enter a password every time you issue a command to AWS. This process will trade-in an old, failed mechanism of manual logins for a new, ultra-secure method of the automatic ssh key exchange. 
 
@@ -310,11 +337,13 @@ total 16
 
 If you see some files called `id_rsa` AND `id_rsa.pub` then you already have keys. Skip the step of creating them.
 
-If you don't see `id_rsa` AND `id_rsa.pub` then you have no keys. If you don't have a key-pair yet, create one; example: (in the terminal)
+If you don't see `id_rsa` AND `id_rsa.pub` then you have no keys. If you don't have a key-pair yet, create one. _NOTE: In the following example, substitute the email address associated to the IAM account (yourAWSUserName) for "emailAddress@domain.tld":_
+
+Open a terminal window and type:
 
 `ssh-keygen -t rsa -b 4096 -C "emailAddress@domain.tld"`
 
-When asked for a 'passphrase' just hit enter. The whole process should look similar to this. _NOTE: substitute the email address associated to the IAM account (yourAWSUserName) for "emailAddress@domain.tld" below._
+When asked for a 'passphrase' - DO NOT ENTER A PASSPHRASE - just hit the Enter key for both requests. The whole process should look similar to this. 
 
 ```bash
 ssh-keygen -t rsa -b 4096 -C "emailAddress@domain.tld"
@@ -369,6 +398,8 @@ Following the above example.
 
 The value `id_rsa.pub` for the parameter `--key-name` can really be anything like `yourAWSUserName` but, to keep things simple do it exactly as shown. You can experiment with this when your comfort level increases.
 
+When you are feeling more comfortable with ssh keys and you have more than one pair. You may want to control their behavior with a configuration file. Digital Ocean describes (an intro to the subject) How To Configure [Custom Connection Options for your SSH Client] well-enough.
+
 # Test It Out
 
 It's not over till the testing is complete. Open the terminal again and type: `aws iam get-user`. This is the AWS equivalent to the program `id`.
@@ -381,13 +412,15 @@ aws iam get-user
         "UserName": "yourAWSUserName",
         "UserId": "AKWHATNBBI9s8cSyoYo",
         "Arn": "arn:aws:iam::123456789101:user/yourAWSUserName",
-        "CreateDate": "2016-08-13T21:17:26Z",
-        "PasswordLastUsed": "2016-12-19T18:58:02Z"
+        "CreateDate": "2017-02-19T21:17:26Z",
+        "PasswordLastUsed": "2017-02-19T21:58:02Z"
     }
 }
 ```
 
-You should see all the familiar settings you used to create your account. The `"Arn"` (Amazon Resource Name) is some of your most important account info: your account number, and user name. Make note of it.
+You should see all the familiar settings you used to create your account. The `"Arn"` (Amazon Resource Name) is some of your most important account info. You needn't memorize it but you should be able to identify inconsistencies at a glance. Review your account number, and user name. Just make a mental note of it.
+
+Also, note the beginning of the Arn structure: `"arn:aws:iam::123456789101:user/yourAWSUserName"`. It generally fits this format: `arn:partition:service:region:account-id:resourcetype/resource`. The Arn structures should be understood; check the page [Amazon Resource Names (ARNs) and AWS Service Namespaces] at some point.
 
 Let's do another one: `aws ec2 describe-key-pairs`
 
@@ -405,10 +438,9 @@ aws ec2 describe-key-pairs
 
 This is the public ssh key associated with `yourAWSUserName`.  
 
-
 # The Wrap
 
-If you made it this far, successfully, then you're installed, configured and secured. Or, in other words, ready to start building on Amazon AWS. 
+If you made it this far, successfully, then you're installed, configured and secured. Or, in other words, ready to start building on Amazon AWS! 
 
 Good luck,
 
@@ -417,7 +449,9 @@ TT
 
 
 [Fedora]:https://getfedora.org/en/workstation/
+[Fedora Python]:https://developer.fedoraproject.org/tech/languages/python/multiple-pythons.html
 [Debian]:https://www.debian.org/devel/debian-desktop/
+[Debian Python]:https://wiki.debian.org/Python
 [Ubuntu]:https://www.ubuntu.com/desktop
 [Homebrew]:https://brew.sh/
 [AWS Signup]:https://console.aws.amazon.com/billing/home
@@ -430,3 +464,5 @@ TT
 [most common]:https://www.google.com/webhp?sourceid=chrome-instant&ion=1&espv=2&ie=UTF-8#q=ssh+key+pair+authentication
 [EC2 Key Pairs]:http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-key-pairs.html
 [friendly intro]:https://www.digitalocean.com/community/tutorials/understanding-the-ssh-encryption-and-connection-process
+[Custom Connection Options for your SSH Client]:https://www.digitalocean.com/community/tutorials/how-to-configure-custom-connection-options-for-your-ssh-client
+[Amazon Resource Names (ARNs) and AWS Service Namespaces]:http://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html
