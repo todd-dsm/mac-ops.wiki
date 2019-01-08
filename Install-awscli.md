@@ -8,7 +8,7 @@ This is the easiest method because your `~/.aws` directory was restored during `
 
 1. Open a Terminal
 2. Run `aws configure list` to confirm nothing is configured.
-3. Edit `~/.bashrc` and configure `AWS_REGION` and `AWS_PROFILE`. 
+3. Edit `~/.bashrc` and configure `AWS_PROFILE`. 
 4. Source-in the file: `source ~/.bashrc`
 5. Run `aws configure list` again and you will see your profile configured and listed.
 
@@ -215,9 +215,8 @@ Uncomment this line and save the file.
 This is what's been done:
 
 1. aws cli command completion is enabled. You can tab-complete commands now.
-2. A value for `AWS_REGION` has been provided to _your_ user environment; it's okay - it's not a state secret.
-3. A value for `AWS_PROFILE` has been provided  to _your_ user environment. It's more of a secrete but it's only available to _your_ environment. Nobody else can see this value, only you. 
-6. The AWS cli has been directed to the standard location of it's configuration file.
+2. A value for `AWS_PROFILE` has been provided  to _your_ user environment. It's more of a secrete but it's only available to _your_ environment. Nobody else can see this value, only you. 
+3. The AWS cli has been directed to the standard location of it's configuration file.
 
 To activate these changes, open a terminal and type:
 
