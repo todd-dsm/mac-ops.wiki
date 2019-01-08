@@ -179,9 +179,9 @@ If you're an AWS veteran then you already have this information; skip to [config
 ## Configure The awscli
 
 Back in the Terminal enter this command:
-`aws configure --profile yourAWSUserName`
+`aws configure --profile default`
 
-Substitute `yourAWSUserName` with whatever user name you assigned yourself in Step 10 above.
+In the case of multiple profiles, `default` should be the first and/or primary account used.
 
 The setup will ask you some questions, provide the answers from steps above: (example info)
 
@@ -206,12 +206,11 @@ Edit your `~/.bashrc` file and add this content. If you're using mac-ops this is
 ###                                 Amazon                                  ###
 ###############################################################################
 complete -C "$(type -P aws_completer)" aws
-#export AWS_REGION='yourAWSRegion'
-#export AWS_PROFILE='yourAWSUserName'
+#export AWS_PROFILE='default'
 export AWS_CONFIG_FILE="$HOME/.aws/config"
 ```
 
-Substitute `yourAWSRegion` and `yourAWSUserName` for your own region and user name. Uncomment these lines then save the file.
+Uncomment this line and save the file.
 
 This is what's been done:
 
@@ -228,10 +227,10 @@ To activate these changes, open a terminal and type:
 List the user configuration now:
 
 ```bash
-aws configure list --profile yourAWSUserName
+aws configure list --profile default
       Name                    Value             Type    Location
       ----                    -----             ----    --------
-   profile          yourAWSUserName           manual    --profile
+   profile                  default             manual  --profile
 access_key     ****************yoYo shared-credentials-file    
 secret_key     ****************4ioD shared-credentials-file    
     region                us-west-2      config-file    /Users/yourUserName/.aws/config
@@ -262,12 +261,12 @@ If these files are cat'd-out they show all the details; these are the important 
 
 ```bash
 cat ~/.aws/config 
-[profile yourAWSUserName]
+[profile default]
 region = yourAWSRegion
 output = JSON
 
 cat ~/.aws/credentials 
-[yourAWSUserName]
+[default]
 aws_access_key_id = AKWHATNBBI9s8cSyoYo
 aws_secret_access_key = OXQP3fZjKJcfQzX/xtljcgmXDstK4HaVrCgP4ioD
 ```
@@ -297,7 +296,7 @@ MFA security is, of course, not important while experimenting in AWS; you are ve
 
 1. Download the Google Authenticator available for both [iPhone] and [Android]. 
 2. Follow the instructions on the MFA page.
-3. Configure your account `yourAWSUserName` info into the Authenticator.
+3. Configure your account `default` info into the Authenticator.
 4. Sit on your hands. Review every small detail. When you are confident MFA is set up correctly...
 4. Log out of AWS and login again. 
 
@@ -337,7 +336,7 @@ total 16
 
 If you see some files called `id_rsa` AND `id_rsa.pub` then you already have keys. Skip the step of creating them.
 
-If you don't see `id_rsa` AND `id_rsa.pub` then you have no keys. If you don't have a key-pair yet, create one. _NOTE: In the following example, substitute the email address associated to the IAM account (yourAWSUserName) for "emailAddress@domain.tld":_
+If you don't see `id_rsa` AND `id_rsa.pub` then you have no keys. If you don't have a key-pair yet, create one. _NOTE: In the following example, substitute the email address associated to the IAM account (default) for "emailAddress@domain.tld":_
 
 Open a terminal window and type:
 
@@ -396,7 +395,7 @@ Following the above example.
 
 `aws ec2 import-key-pair --public-key-material file://~/.ssh/id_rsa.pub --key-name id_rsa.pub`
 
-The value `id_rsa.pub` for the parameter `--key-name` can really be anything like `yourAWSUserName` but, to keep things simple do it exactly as shown. You can experiment with this when your comfort level increases.
+The value `id_rsa.pub` for the parameter `--key-name` can really be anything like `default` but, to keep things simple do it exactly as shown. You can experiment with this when your comfort level increases.
 
 When you are feeling more comfortable with ssh keys and you have more than one pair. You may want to control their behavior with a configuration file. Digital Ocean describes (an intro to the subject) How To Configure [Custom Connection Options for your SSH Client] well-enough.
 
