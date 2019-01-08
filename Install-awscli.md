@@ -328,10 +328,10 @@ To begin, open the terminal again and check to see if you have an OpenSSH key-pa
 ```bash
 ls -al ~/.ssh/
 total 16
--rw------- 1 vagrant staff  809 Feb 17 12:03 authorized_keys
--rw------- 1 vagrant staff 1679 Feb 17 12:04 id_rsa
--rw-r--r-- 1 vagrant staff  400 Feb 17 12:04 id_rsa.pub
--rw-r--r-- 1 vagrant staff  803 Feb 17 12:52 known_hosts
+-rw------- 1 $USER staff  809 Feb 17 12:03 authorized_keys
+-rw------- 1 $USER staff 1679 Feb 17 12:04 id_rsa
+-rw-r--r-- 1 $USER staff  400 Feb 17 12:04 id_rsa.pub
+-rw-r--r-- 1 $USER staff  803 Feb 17 12:52 known_hosts
 ```
 
 If you see some files called `id_rsa` AND `id_rsa.pub` then you already have keys. Skip the step of creating them.
@@ -349,10 +349,10 @@ ssh-keygen -t rsa -b 4096 -C "emailAddress@domain.tld"
 Generating public/private rsa key pair.
 Enter passphrase (empty for no passphrase): 
 Enter same passphrase again: 
-Your identification has been saved in /home/vagrant/.ssh/id_rsa.
-Your public key has been saved in /home/vagrant/.ssh/id_rsa.pub.
+Your identification has been saved in /home/yourUserName/.ssh/id_rsa.
+Your public key has been saved in /home/yourUserName/.ssh/id_rsa.pub.
 The key fingerprint is:
-SHA256:fFigrWSVc/gZEoznVtDZ7QvCiN8RDJowWgM3ABfBf3M vagrant@localhost.localdomain
+SHA256:fFigrWSVc/gZEoznVtDZ7QvCiN8RDJowWgM3ABfBf3M yourUserName@localhost.localdomain
 The key's randomart image is:
 +---[RSA 4096]----+
 |.o*=B  o*O o .   |
@@ -393,9 +393,9 @@ The key is very long. Longer than any password you can remember. At the end the 
 
 Following the above example. 
 
-`aws ec2 import-key-pair --public-key-material file://~/.ssh/id_rsa.pub --key-name id_rsa.pub`
+`aws ec2 import-key-pair --public-key-material file://~/.ssh/id_rsa.pub --key-name "$USER.pub"`
 
-The value `id_rsa.pub` for the parameter `--key-name` can really be anything like `default` but, to keep things simple do it exactly as shown. You can experiment with this when your comfort level increases.
+The value `id_rsa.pub` for the parameter `--key-name` can really be anything like `yourAWSUserName` but, to keep things simple do it exactly as shown. Experiment with this as comfort level increases.
 
 When you are feeling more comfortable with ssh keys and you have more than one pair. You may want to control their behavior with a configuration file. Digital Ocean describes (an intro to the subject) How To Configure [Custom Connection Options for your SSH Client] well-enough.
 
