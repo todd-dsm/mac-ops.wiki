@@ -400,7 +400,7 @@ When you are feeling more comfortable with ssh keys and you have more than one p
 
 # Test It Out
 
-It's not over till the testing is complete. Open the terminal again and type: `aws iam get-user`. This is the AWS equivalent to the program `id`.
+It's not over till the testing is complete. Open a new terminal and type: `aws iam get-user`. This is the AWS equivalent to the program `id`.
 
 ```bash
 aws iam get-user
@@ -413,6 +413,16 @@ aws iam get-user
         "CreateDate": "2017-02-19T21:17:26Z",
         "PasswordLastUsed": "2017-02-19T21:58:02Z"
     }
+}
+```
+
+Now use `sts` to validate a calling identity:
+```
+aws sts get-caller-identity
+{
+    "UserId": "AKWHATNBBI9s8cSyoYo",
+    "Account": "648053780176",
+    "Arn": "arn:aws:iam::123456789101:user/yourAWSUserName"
 }
 ```
 
