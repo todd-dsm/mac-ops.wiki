@@ -392,7 +392,7 @@ The key is very long. Longer than any password you can remember. At the end the 
 
 Following the above example. 
 
-`aws ec2 import-key-pair --public-key-material file://~/.ssh/id_rsa.pub --key-name "$USER.pub"`
+`aws ec2 import-key-pair --public-key-material fileb://~/.ssh/id_rsa.pub --key-name "$USER.pub"`
 
 The value `id_rsa.pub` for the parameter `--key-name` can really be anything like `yourAWSUserName` but, to keep things simple do it exactly as shown. Experiment with this as comfort level increases.
 
