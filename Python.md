@@ -1,6 +1,6 @@
 # Brewed Python
 
-# ATTENTION: THIS PAGE IS OUT OF DATE. NEW UPDATES COMING SOON.
+# ATTENTION: THIS PAGE IS OUT OF DATE; UPDATES COMING SOON.
 
 That said, we are using the latest python installer at the time:
 
@@ -11,6 +11,10 @@ Python 2.7.16
 % python3 --version    # brewed version
 Python 3.10.2
 ```
+
+Everything below this point needs updating.
+
+***
 
 This is probably the most confusing of all the install details. First read the official [Homebrew/Python] docs. And the [unofficial HOWTO] docs. It should be noted that the #python IRC channel directed me to _unofficial_ docs.
 
