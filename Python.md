@@ -1,4 +1,7 @@
 # Brewed Python
+
+# ATTENTION: THIS PAGE IS OUT OF DATE. NEW UPDATES COMING SOON.
+
 This is probably the most confusing of all the install details. First read the official [Homebrew/Python] docs. And the [unofficial HOWTO] docs. It should be noted that the #python IRC channel directed me to _unofficial_ docs.
 
 Next, if we were to interrogate the system with `find` this is what we'd see:
