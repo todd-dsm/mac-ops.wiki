@@ -16,7 +16,7 @@ _**NOTE**_: There doesn't seem to be a reliable method to automate the CLI Tools
 
 ## Install Prep Script
 
-As the name implies, it primarily sets the stage for what comes next. The [install-prep.sh] does a TON of stuff and executes within 10-30'ish minutes, depending how behind you are with patching. These are the highlights:
+As the name implies, it primarily sets the stage for what comes next. The [install-prep.sh] does a TON of stuff and executes within (min) 10 minutes, longer depending on how behind you are with patching. These are the highlights:
 
 1. Updates all system software (will NOT Upgrade to the next macOS)
 2. Within an [XDG-style] directory structure, run: `tree ~/.config/` to see it.
