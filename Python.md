@@ -2,6 +2,16 @@
 
 # ATTENTION: THIS PAGE IS OUT OF DATE. NEW UPDATES COMING SOON.
 
+That said, we are using the latest python installer at the time:
+
+```shell
+% python --version     # macOS version
+Python 2.7.16
+
+% python3 --version    # brewed version
+Python 3.10.2
+```
+
 This is probably the most confusing of all the install details. First read the official [Homebrew/Python] docs. And the [unofficial HOWTO] docs. It should be noted that the #python IRC channel directed me to _unofficial_ docs.
 
 Next, if we were to interrogate the system with `find` this is what we'd see:
