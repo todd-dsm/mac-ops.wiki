@@ -18,6 +18,10 @@ This automation does a few simple things:
 
 After it's all over, the machine is now ready to support your `DevOps/SRE` work. Not only are all packages installed with their configurations but the environment is setup properly with some helper aliases and functions.
 
+### The Caveat
+
+Open Source packages are ever-evolving so this is a hell of a thing to keep up on. At any point in time, some external condition can change (sometimes with brew, sometimes with the program) and a bug can be introduced. In these cases, feel free to pitch in or write up an issue; either works.
+
 ## Features
 
 * The GNU programs are installed and the environment is configured to favor them.
@@ -44,4 +48,5 @@ Now we can all get back to work :-)
 [vimSimple]:https://github.com/todd-dsm/vimSimple
 [proper backup]:https://github.com/todd-dsm/rsync-backups
 [install-prep]:https://github.com/todd-dsm/mac-ops/wiki/Install-Prep
+[bootstrap]:https://github.com/todd-dsm/mac-ops/blob/main/bootstrap.sh
 [Ansible]:https://www.ansible.com/
