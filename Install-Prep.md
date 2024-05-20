@@ -43,7 +43,9 @@ As the name implies, it primarily sets the stage for what comes next. The [insta
 
 To run this script copy/paste the following line:
 
-`tools/install-prep.sh TEST 2>&1 | tee /tmp/install-prep.out`
+```shell
+tools/install-prep.sh TEST 2>&1 | tee /tmp/install-prep.out
+```
 
 _NOTE1: TEST does not imply a dry run - it will configure a system. It's intended to reset some conditions while developing this automation._
 
